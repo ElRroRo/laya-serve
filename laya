@@ -1,0 +1,6 @@
+#!/bin/sh
+# Laya typed decisions, for bash/sh callers (Git Bash, WSL interop).
+DIR="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"   # follow a ~/.local/bin symlink
+PY="$DIR/.venv/bin/python"
+[ -x "$PY" ] || PY="$DIR/.venv/Scripts/python.exe"   # Windows (Git Bash) layout
+exec "$PY" "$DIR/laya_cli.py" "$@"
